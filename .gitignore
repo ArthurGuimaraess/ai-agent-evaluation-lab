@@ -1,0 +1,54 @@
+# Secrets and local configuration
+.env
+.env.*
+.envrc
+!.env.example
+*.pem
+*.key
+
+# Local virtual environments and tooling
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.pytest_tmp/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+build/
+dist/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs, temporary files, PID files and local databases / Phoenix state
+*.log
+*.tmp
+*.pid
+.cache/
+*.db
+*.db-shm
+*.db-wal
+*.db-journal
+*.sqlite
+*.sqlite3
+opencode-course.db*
+.phoenix/
+.agent_evals/
+.phoenix_data/
+
+# Generated artifacts (recreated by `python -m agent_evals setup`)
+data/
+datasets/
+versions/
+results/
+.tmp/
+
+# Internal course-derived and planning materials (not for redistribution)
+evaluating-ai-agents-spec-*.md
+resolved-decisions.md
