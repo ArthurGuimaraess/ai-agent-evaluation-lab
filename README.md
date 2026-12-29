@@ -1,8 +1,24 @@
-# Agent Evaluation Lab
+# AI Agent Evaluation Lab
 
 An educational Python lab for tracing, evaluating, and comparing versions of a tool-using sales-data agent with [Arize Phoenix](https://arize.com/docs/phoenix), OpenTelemetry/OpenInference, deterministic checks, and LLM-as-a-judge evaluators.
 
 The project is built around two versions of the same agent (`v1` and `v2`), two fixed test sets, six evaluators, and one side-by-side comparison table. It is intended for learning how agent evaluation works in practice, not as a production evaluation platform.
+
+## At a glance
+
+| Scope | Documented baseline |
+| --- | --- |
+| Agent workflow | SQL lookup, analysis, and chart-code generation |
+| Evaluation | 6 evaluators, 2 agent versions, 2 fixed test sets |
+| Verification | 21 offline tests passed; 2 live tests excluded from that run |
+| Observability | Local Arize Phoenix, OpenTelemetry, and OpenInference |
+| Live model validation | Not performed; no real-model quality claim |
+
+**Start here:** [Installation](#installation) · [Run offline tests](#offline-tests-simulated-no-api-key) · [Architecture](#architecture) · [Results](#results) · [Limitations](#test-and-quality-notes)
+
+### Portfolio focus
+
+The lab demonstrates an evaluation-first workflow: instrument an agent, collect traces and structured run records, evaluate tool selection and outputs, then compare versions against the same questions. The local deterministic baseline makes regressions reproducible without an external model API.
 
 > **Educational project and AI disclosure:** This repository is an educational project developed with AI coding assistance for implementation, tests, documentation, and review. The project owner is responsible for reviewing and maintaining the code and for deciding whether it is suitable for publication. Use it as a learning artifact and inspect the results critically.
 
@@ -22,7 +38,7 @@ No course videos, slides, quizzes, notebooks, or original course datasets are re
 - A small router-and-skills agent with three tools: SQL lookup, analysis, and chart-code generation.
 - Nested OpenTelemetry spans for every router step, tool call, SQL execution, model call, and chart step.
 - Six evaluators: five overall evaluators plus a path/convergence evaluator.
-- A deterministic offline test suite that uses a test-only scripted provider and makes no network or paid API calls.
+- A deterministic offline test suite that uses a test-only scripted provider and makes no external model API calls (Phoenix uses local loopback networking).
 - Optional live evaluation through an OpenAI-compatible provider; real-model validation is deliberately not enabled by default.
 - Phoenix experiments and a compact comparison table for `v1` and `v2`.
 
@@ -122,7 +138,7 @@ Generated and local-only paths such as `.venv/`, `.env*`, `.tmp/`, `.phoenix/`, 
 
 - Python 3.12
 - Windows PowerShell is the tested shell in this repo; the Python code and tests are otherwise standard Python tooling.
-- No API key, network access, or paid API is required for the offline test suite.
+- No external model API key or paid API is required for the offline test suite. Dependencies must be installed first, and Phoenix uses local networking.
 
 ## Installation
 
@@ -220,6 +236,8 @@ The table below is the expected result of the offline deterministic tests. It is
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | v1 | 0.93 | 0.86 | 0.86 | 0.86 | 0.86 | 0.79 | 5 | 1 |
 | v2 | 0.93 | 0.71 | 0.86 | 0.86 | 0.86 | 0.79 | 5 | 1 |
+
+**Interpretation:** In this scripted comparison, the SQL-result score decreases from 0.86 in v1 to 0.71 in v2 because of an intentionally introduced SQL-output formatting failure. The other reported metrics remain unchanged. This illustrates regression detection in the evaluation pipeline, not a conclusion about real-model performance.
 
 The deterministic fixtures intentionally plant specific failures: an inaccurate store aggregation, a chart-code variable error, unclear phrasing, a wrong entity, a failed convergence run, and a `v2` SQL response prefixed with reasoning text. These examples test the evaluator pipeline; they are not claims about a real model.
 
